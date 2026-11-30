@@ -76,6 +76,4 @@ export const escjmunGallery = {
     { src: 'images/escjmun/escjmun-2026-12.jpeg', alt: 'Participantes con vestimenta tradicional en una presentación cultural.' },
     { src: 'images/escjmun/escjmun-2026-13.jpeg', alt: 'Participantes reunidas en una sesión de debate de ESCJMUN.' },
   ] as { src: string; alt: string }[],
-  shortVideo: null as string | null,
-  plannedVideoPath: 'videos/escjmun-resumen-2026.mp4',
 };
