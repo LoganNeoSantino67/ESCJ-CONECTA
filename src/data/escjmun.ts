@@ -61,7 +61,12 @@ export const escjmunSchedule: EscjmunScheduleDay[] = [
 ];
 
 export const escjmunGallery = {
-  photos: [] as { src: string; alt: string }[],
+  photos: [
+    { src: 'images/escjmun/escjmun-2026-01.jpeg', alt: 'Fachada del colegio durante ESCJMUN, con un banner de bienvenida a diplomáticos.' },
+    { src: 'images/escjmun/escjmun-2026-02.jpeg', alt: 'Participante durante una sesión de debate de ESCJMUN.' },
+    { src: 'images/escjmun/escjmun-2026-03.jpeg', alt: 'Participantes reunidos durante una sesión de ESCJMUN.' },
+    { src: 'images/escjmun/escjmun-2026-04.jpeg', alt: 'Participantes durante una presentación cultural de ESCJMUN.' },
+  ] as { src: string; alt: string }[],
   shortVideo: null as string | null,
   plannedVideoPath: 'videos/escjmun-resumen-2026.mp4',
 };
