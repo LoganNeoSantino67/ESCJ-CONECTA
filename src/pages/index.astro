@@ -6,6 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ProgramCard from '../components/ProgramCard.astro';
 import ContactSection from '../components/ContactSection.astro';
 import SectionDivider from '../components/SectionDivider.astro';
+import QuickLinkCard from '../components/QuickLinkCard.astro';
 import MunProgramPage from '../components/MunProgramPage.astro';
 import { extracurricularPrograms, institutionalProjects, officialLinks, pastoralExperiences, schoolIntroduction } from '../data/institutional';
 import { munPrograms } from '../data/munPrograms';
@@ -51,14 +52,12 @@ const quickLinks = [
     <div class="container">
       <SectionHeading eyebrow="Explora ESCJ" title="Todo lo que nos conecta" description="Accede a la información y los espacios principales de nuestra comunidad educativa." />
       <div class="quick-grid">
-        {quickLinks.map((item) => (
-          <a class="quick-card" href={item.href} id={item.id} target={item.external ? '_blank' : undefined} rel={item.external ? 'noreferrer' : undefined}>
-            <span class="quick-number">{item.number}</span>
-            <span class="quick-title">{item.title}</span>
-            <span class="quick-text">{item.text}</span>
-            <span class="quick-arrow" aria-hidden="true">↗</span>
-          </a>
-        ))}
+        <div class="quick-row quick-row--first">
+          {quickLinks.slice(0, 4).map((item) => <QuickLinkCard item={item} />)}
+        </div>
+        <div class="quick-row quick-row--second">
+          {quickLinks.slice(4, 7).map((item) => <QuickLinkCard item={item} />)}
+        </div>
       </div>
     </div>
   </section>
@@ -160,16 +159,10 @@ const quickLinks = [
   .caption-line { width: 25px; height: 2px; background: var(--red); }
   .hero-bottom-band { position: absolute; right: -35px; bottom: 0; width: 39%; height: 7px; background: linear-gradient(90deg, var(--red) 0 24%, white 24% 31%, var(--blue) 31%); }
   .quick-section { padding-top: 78px; }
-  .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(190px, 1fr); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-  .quick-card { position: relative; display: flex; min-width: 0; box-sizing: border-box; flex-direction: column; align-items: flex-start; padding: 22px 23px 25px; border-top: 3px solid var(--blue); border-right: 1px solid var(--line); text-decoration: none; transition: background .25s, transform .25s, box-shadow .25s; }
-  .quick-card:nth-child(even) { border-top-color: var(--red); }
-  .quick-card:nth-child(4n) { border-right: 0; }
-  .quick-card:nth-child(-n+4) { border-bottom: 1px solid var(--line); }
-  .quick-card:hover { z-index: 1; background: var(--blue-soft); box-shadow: 0 10px 24px #102d5b0d; transform: translateY(-3px); }
-  .quick-number { color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .1em; }
-  .quick-title { margin-top: 19px; color: var(--navy); font: 700 1rem/1.4 var(--font-display); }
-  .quick-text { margin-top: 7px; color: var(--muted); font-size: .8rem; line-height: 1.55; }
-  .quick-arrow { position: absolute; right: 21px; bottom: 17px; color: var(--blue); font-size: 1rem; }
+  .quick-grid { display: grid; grid-template-rows: repeat(2, minmax(190px, 1fr)); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .quick-row { display: grid; min-width: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quick-row--first { border-bottom: 1px solid var(--line); }
+
   .intro-section { background: var(--surface); }
   .intro-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 90px; }
   .intro-art { padding: 16px 0 16px 17px; }
@@ -253,11 +246,9 @@ const quickLinks = [
   .button--light:hover { border-color: white; background: #e9eef5; color: var(--navy); }
   @media (max-width: 900px) {
     .hero-grid { gap: 34px; }
-    .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(185px, 1fr); }
-    .quick-card { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .quick-card:nth-child(2n) { border-right: 0; }
-    .quick-card:nth-child(-n+6) { border-bottom: 1px solid var(--line); }
-    .quick-card:nth-child(n+7) { border-bottom: 0; }
+    .quick-grid { grid-template-rows: auto; }
+    .quick-row { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(185px, 1fr); }
+    .quick-row--first { border-bottom: 0; }
     .intro-grid, .innovation-grid { gap: 45px; }
     .calendar-grid { gap: 35px; }
     .mun-grid { grid-template-columns: 1fr; }
@@ -267,9 +258,7 @@ const quickLinks = [
     .hero-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 45px; }
     .hero h1 { font-size: clamp(2.65rem, 12vw, 3.5rem); }
     .hero-visual { min-height: 300px; }
-    .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .quick-card { min-height: 185px; padding: 20px 16px; }
-    .quick-title { font-size: .92rem; }
+    .quick-grid { grid-template-rows: auto; }
     .intro-grid, .innovation-grid, .calendar-grid { grid-template-columns: 1fr; gap: 35px; }
     .intro-art { padding-left: 8px; }
     .art-frame { min-height: 0; }
