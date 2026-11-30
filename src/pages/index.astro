@@ -8,7 +8,8 @@ import ContactSection from '../components/ContactSection.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import QuickLinkCard from '../components/QuickLinkCard.astro';
 import MunProgramPage from '../components/MunProgramPage.astro';
-import { extracurricularPrograms, institutionalProjects, officialLinks, pastoralExperiences, schoolIntroduction } from '../data/institutional';
+import { institutionalProjects, officialLinks, schoolIntroduction } from '../data/institutional';
+import { extracurricularPrograms, pastoralExperiences } from '../data/communityActivities';
 import { munPrograms } from '../data/munPrograms';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -113,11 +114,11 @@ const quickLinks = [
       <SectionHeading eyebrow="Formación y comunidad" title="Pastoral y espacios extracurriculares" description="Conoce algunas experiencias de pastoral y espacios de formación que el colegio presenta en sus páginas oficiales." />
       <h3 class="program-group-title">Experiencias de pastoral</h3>
       <div class="program-grid">
-        {pastoralExperiences.map((item) => <ProgramCard title={item.title} description={item.description} href={item.href} label="Pastoral" image={item.image} imageAlt={item.imageAlt} video={item.video} />)}
+        {pastoralExperiences.map((item) => <ProgramCard title={item.title} description={item.description} href={item.href} detailHref={base + 'pastoral/' + item.route + '/'} label="Pastoral" image={item.image} imageAlt={item.imageAlt} video={item.video} />)}
       </div>
       <h3 class="program-group-title program-group-title--second">Espacios de formación extracurricular</h3>
       <div class="program-grid program-grid--extracurricular">
-        {extracurricularPrograms.map((item) => <ProgramCard title={item.title} description={item.description} href={item.href} label={item.audience} image={item.image} imageAlt={item.imageAlt} images={item.images} />)}
+        {extracurricularPrograms.map((item) => <ProgramCard title={item.title} description={item.description} href={item.href} detailHref={base + 'pastoral/' + item.route + '/'} label={item.audience} image={item.image} imageAlt={item.imageAlt} images={item.images} />)}
       </div>
     </div>
   </section>

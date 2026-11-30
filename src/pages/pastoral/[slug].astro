@@ -1,0 +1,9 @@
+---
+import PastoralActivityPage from '../../components/PastoralActivityPage.astro';
+import { extracurricularPrograms, pastoralExperiences } from '../../data/communityActivities';
+export function getStaticPaths() {
+  return [...pastoralExperiences, ...extracurricularPrograms].map((program) => ({ params: { slug: program.route }, props: { program } }));
+}
+const { program } = Astro.props;
+---
+<PastoralActivityPage program={program} />

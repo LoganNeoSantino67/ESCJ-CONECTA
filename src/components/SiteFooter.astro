@@ -1,7 +1,10 @@
 ---
 import { institutionalContact } from '../data/institutional';
 
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '');
+const normalizedBase = base.replace(/\/+$/, '');
+const homePrefix = normalizedPath === normalizedBase ? '' : base;
 ---
 
 <footer class="site-footer">
@@ -16,11 +19,12 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     </div>
     <div class="footer-links">
       <span class="footer-heading">Enlace rápido</span>
-      <a href="#colegio">Conoce nuestro colegio</a>
-      <a href="#innovacion">Innovación ESCJ</a>
-      <a href="#noticias">Noticias y novedades</a>
-      <a href="#agenda">Próximas actividades</a>
-      <a href="#modelos-mun">Modelos de Naciones Unidas</a>
+      <a href={homePrefix + '#colegio'}>Conoce nuestro colegio</a>
+      <a href={homePrefix + '#innovacion'}>Innovación ESCJ</a>
+      <a href={homePrefix + '#noticias'}>Noticias y novedades</a>
+      <a href={homePrefix + '#agenda'}>Próximas actividades</a>
+      <a href={homePrefix + '#modelos-mun'}>Modelos de Naciones Unidas</a>
+      <a href={homePrefix + '#pastoral'}>Pastoral y espacios extracurriculares</a>
     </div>
     <div class="footer-links">
       <span class="footer-heading">Modelos de Naciones Unidas</span>

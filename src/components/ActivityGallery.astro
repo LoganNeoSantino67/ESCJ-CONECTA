@@ -1,0 +1,78 @@
+---
+import type { ActivityPhoto } from '../data/communityActivities';
+interface Props { photos: ActivityPhoto[]; title: string }
+const { photos, title } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const imageUrl = (src: string) => base + (src.startsWith('/') ? src.slice(1) : src);
+---
+<div class="activity-gallery" data-activity-gallery>
+  {photos.length > 0 ? (
+    <>
+      <div class="gallery-grid">
+        {photos.map((photo) => (
+          <figure class="gallery-card">
+            <button class="gallery-trigger" type="button" data-full={imageUrl(photo.src)} data-alt={photo.alt} data-caption={photo.caption} aria-label={'Ampliar fotografía: ' + photo.caption}>
+              <img src={imageUrl(photo.src)} alt={photo.alt} loading="lazy" />
+              <span class="zoom-indicator" aria-hidden="true">Ampliar <span>↗</span></span>
+            </button>
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <dialog class="photo-dialog" aria-label={'Fotografías de ' + title}>
+        <button class="dialog-close" type="button" aria-label="Cerrar fotografía">×</button>
+        <img class="dialog-image" alt="" />
+        <p class="dialog-caption"></p>
+      </dialog>
+    </>
+  ) : (
+    <div class="gallery-pending">
+      <span class="pending-mark" aria-hidden="true">+</span>
+      <strong>Aún no hay fotografías disponibles para esta galería.</strong>
+      <span>El espacio queda preparado para añadir imágenes institucionales cuando estén disponibles.</span>
+    </div>
+  )}
+</div>
+<style>
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .gallery-card { min-width: 0; overflow: hidden; margin: 0; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 9px; background: white; box-shadow: 0 12px 30px #102d5b09; }
+  .gallery-card:nth-child(even) { border-top-color: var(--red); }
+  .gallery-trigger { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: #edf2f7; cursor: zoom-in; }
+  .gallery-trigger img { display: block; width: 100%; height: clamp(220px, 29vw, 350px); object-fit: contain; background: #eef2f6; transition: transform .35s ease; }
+  .gallery-trigger:hover img, .gallery-trigger:focus-visible img { transform: scale(1.025); }
+  .gallery-trigger:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+  .zoom-indicator { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #ffffff80; border-radius: 20px; background: #fffefa; color: var(--navy); font-size: .72rem; font-weight: 700; box-shadow: 0 4px 14px #102d5b18; }
+  .zoom-indicator span { color: var(--red); }
+  .gallery-card figcaption { min-height: 48px; padding: 12px 15px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+  .gallery-pending { display: grid; justify-items: start; gap: 8px; padding: 25px; border: 1px dashed #a9b8ca; border-radius: 9px; background: var(--surface); color: var(--muted); line-height: 1.65; }
+  .gallery-pending strong { color: var(--navy); }
+  .pending-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px; background: var(--red-soft); color: var(--red); font-size: 1.3rem; }
+  .photo-dialog { position: fixed; width: min(94vw, 1080px); max-width: none; max-height: 92vh; padding: 48px 18px 18px; overflow: auto; border: 1px solid #ffffff35; border-radius: 12px; background: #0e1d32; color: white; box-shadow: 0 24px 80px #08142566; }
+  .photo-dialog::backdrop { background: #061326d9; backdrop-filter: blur(4px); }
+  .dialog-close { position: absolute; top: 10px; right: 12px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #ffffff4d; border-radius: 50%; background: transparent; color: white; font-size: 1.5rem; cursor: pointer; }
+  .dialog-close:hover, .dialog-close:focus-visible { border-color: var(--red); background: var(--red); }
+  .dialog-image { display: block; width: 100%; max-height: 75vh; object-fit: contain; }
+  .dialog-caption { margin: 13px 0 0; color: #d7e1ef; text-align: center; font-size: .85rem; }
+  @media (max-width: 680px) { .gallery-grid { grid-template-columns: 1fr; gap: 15px; } .gallery-trigger img { height: clamp(210px, 65vw, 310px); } .photo-dialog { padding: 45px 10px 12px; } }
+  @media (prefers-reduced-motion: reduce) { .gallery-trigger img { transition: none; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-activity-gallery]').forEach((gallery) => {
+    const dialog = gallery.querySelector<HTMLDialogElement>('.photo-dialog');
+    const dialogImage = gallery.querySelector<HTMLImageElement>('.dialog-image');
+    const dialogCaption = gallery.querySelector<HTMLElement>('.dialog-caption');
+    const closeButton = gallery.querySelector<HTMLButtonElement>('.dialog-close');
+    gallery.querySelectorAll<HTMLButtonElement>('.gallery-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!dialog || !dialogImage || !dialogCaption) return;
+        dialogImage.src = trigger.dataset.full ?? '';
+        dialogImage.alt = trigger.dataset.alt ?? '';
+        dialogCaption.textContent = trigger.dataset.caption ?? '';
+        dialog.showModal();
+      });
+    });
+    closeButton?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    dialog?.addEventListener('close', () => { if (dialogImage) dialogImage.removeAttribute('src'); });
+  });
+</script>
