@@ -48,6 +48,8 @@ export const pastoralExperiences: CommunityActivity[] = [
     description: 'Actividad que promueve una vida ecológica y el uso de la bicicleta para cuidar la casa común.',
     category: 'Pastoral', href: 'https://www.ue-escjcba.edu.bo/sinfonia.php',
     video: 'https://www.ue-escjcba.edu.bo/img/sinfonia.mp4',
+    image: '/images/sinfonia-sobre-ruedas.png',
+    imageAlt: 'Estudiantes y educador de la comunidad ESCJ recorriendo en bicicleta durante Sinfonía sobre ruedas',
     heroLead: 'Una experiencia pastoral que recorre Cochabamba en bicicleta y comparte mensajes de cuidado de la vida y la casa común.',
     presentation: 'El colegio describe Sinfonía sobre ruedas como una experiencia nacida de la reflexión sobre el carisma institucional y el Pacto Educativo Global. Propone valorar la bicicleta como medio de transporte ecológico y practicar hábitos saludables.',
     presentationDetail: 'La información institucional señala que la actividad también da inicio a las festividades de Santa Rafaela María y al aniversario del colegio.',
@@ -58,7 +60,7 @@ export const pastoralExperiences: CommunityActivity[] = [
     ],
     importance: 'La propuesta relaciona hábitos saludables, movilidad en bicicleta, espiritualidad institucional y cuidado de la casa común.',
     objectives: ['Fomentar una vida ecológica y valorar la bicicleta como medio de transporte.', 'Promover hábitos saludables y estilos de vida más sobrios.', 'Compartir el carisma institucional mediante mensajes de cuidado de la vida.'],
-    photos: [],
+    photos: [{ src: 'images/sinfonia-sobre-ruedas.png', alt: 'Estudiantes y educador de la comunidad ESCJ recorriendo en bicicleta durante Sinfonía sobre ruedas', caption: 'Fotografía de Sinfonía sobre ruedas proporcionada para ESCJ CONECTA.' }],
   },
 ];
 
