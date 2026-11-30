@@ -74,13 +74,10 @@ const quickLinks = [
     </div>
   </section>
 
-  <section class="section news-section" id="noticias">
-    <div class="container">
-      <div class="section-topline"><SectionHeading eyebrow="Actualidad" title="Noticias y novedades" description="Las novedades institucionales se publicarán aquí cuando se disponga de información confirmada." /><a class="subtle-link" href="#noticias">Ver novedades <span aria-hidden="true">→</span></a></div>
-      <div class="news-feature">
-        <div class="news-feature-label"><span class="news-dot" aria-hidden="true"></span><span>Actualidad ESCJ</span></div>
-        <EmptyStateCard eyebrow="Noticias institucionales" title="Próximamente" description="Aún no hay noticias confirmadas para mostrar." icon="↗" />
-      </div>
+  <section class="section innovation-section" id="innovacion">
+    <div class="container innovation-grid">
+      <div><SectionHeading eyebrow="Ideas que inspiran" title="Innovación ESCJ" description="La propuesta pedagógica del colegio presenta iniciativas ambientales y de participación." /><p class="supporting-copy">Conoce la información publicada por la Unidad Educativa en sus páginas oficiales.</p></div>
+      <div class="project-list" id="proyectos-estudiantiles">{institutionalProjects.map((project) => <ProjectCard {...project} />)}</div>
     </div>
   </section>
 
@@ -91,10 +88,13 @@ const quickLinks = [
     </div>
   </section>
 
-  <section class="section innovation-section" id="innovacion">
-    <div class="container innovation-grid">
-      <div><SectionHeading eyebrow="Ideas que inspiran" title="Innovación ESCJ" description="La propuesta pedagógica del colegio presenta iniciativas ambientales y de participación." /><p class="supporting-copy">Conoce la información publicada por la Unidad Educativa en sus páginas oficiales.</p></div>
-      <div class="project-list" id="proyectos-estudiantiles">{institutionalProjects.map((project) => <ProjectCard {...project} />)}</div>
+  <section class="section news-section" id="noticias">
+    <div class="container">
+      <div class="section-topline"><SectionHeading eyebrow="Actualidad" title="Noticias y novedades" description="Las novedades institucionales se publicarán aquí cuando se disponga de información confirmada." /><a class="subtle-link" href="#noticias">Ver novedades <span aria-hidden="true">→</span></a></div>
+      <div class="news-feature">
+        <div class="news-feature-label"><span class="news-dot" aria-hidden="true"></span><span>Actualidad ESCJ</span></div>
+        <EmptyStateCard eyebrow="Noticias institucionales" title="Próximamente" description="Aún no hay noticias confirmadas para mostrar." icon="↗" />
+      </div>
     </div>
   </section>
   <SectionDivider />
