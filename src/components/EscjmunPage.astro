@@ -145,7 +145,7 @@ const mediaUrl = (src: string) => `${base}${src.startsWith('/') ? src.slice(1) :
   .gallery-section { background: white; }
   .gallery-grid { display: block; }
   .gallery-placeholder { overflow: hidden; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; background: var(--surface); box-shadow: 0 14px 34px #102d5b09; }
-  .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .photo-card { overflow: hidden; margin: 0; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 9px; background: white; }
   .photo-card:nth-child(even) { border-top-color: var(--red); }
   .photo-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -164,10 +164,11 @@ const mediaUrl = (src: string) => `${base}${src.startsWith('/') ? src.slice(1) :
     .schedule-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .schedule-card:last-child { grid-column: 1 / -1; }
     .introduction-grid { gap: 28px; }
+    .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 680px) {
     .escjmun-hero { padding-top: 20px; }
-    .hero-content, .introduction-grid, .schedule-grid
+    .hero-content, .introduction-grid, .schedule-grid { grid-template-columns: 1fr; }
     .hero-content { gap: 26px; }
     .logo-panel { min-height: 185px; }
     .logo-panel img { max-height: 130px; }
