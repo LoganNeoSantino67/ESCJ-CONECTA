@@ -4,10 +4,14 @@ import SectionHeading from './SectionHeading.astro';
 import SectionDivider from './SectionDivider.astro';
 import { munPrograms } from '../data/munPrograms';
 import { miniEscjmunEdition, miniEscjmunSchedule } from '../data/miniEscjmunSchedule';
+import { miniEscjmunPhotos } from '../data/miniEscjmunPhotos';
+
+const galleryPhotos = [...miniEscjmunPhotos, ...munPrograms.miniEscjmun.photos];
 
 const program = munPrograms.miniEscjmun;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const logoUrl = `${base}${program.logo}`;
+const photoUrl = (src: string) => /^https?:\/\//.test(src) ? src : `${base}${src.startsWith('/') ? src.slice(1) : src}`;
 ---
 
 <BaseLayout title="Mini ESCJMUN" description="Mini ESCJMUN: iniciativa de Modelo de Naciones Unidas de la Unidad Educativa Esclavas del Sagrado Corazón de Jesús.">
@@ -101,13 +105,13 @@ const logoUrl = `${base}${program.logo}`;
 
   <section class="section gallery-section" id="galeria">
     <div class="container">
-      <SectionHeading eyebrow="Momentos del evento" title="Galería de Mini ESCJMUN" description="Fotografías publicadas en la galería oficial de Mini ESCJMUN." />
-      {program.photos.length > 0 ? (
+      <SectionHeading eyebrow="Momentos del evento" title="Galería de Mini ESCJMUN" description="Momentos en fotografías de la primera edición de Mini ESCJMUN." />
+      {galleryPhotos.length > 0 ? (
         <div class="photo-grid">
-          {program.photos.map((photo) => (
+          {galleryPhotos.map((photo) => (
             <figure class="photo-card">
-              <button class="photo-trigger" type="button" data-photo-trigger data-full={photo.src} data-alt={photo.alt} data-caption={photo.caption} aria-label={`Ampliar fotografía: ${photo.alt}`} aria-haspopup="dialog">
-                <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+              <button class="photo-trigger" type="button" data-photo-trigger data-full={photoUrl(photo.src)} data-alt={photo.alt} data-caption={photo.caption} aria-label={`Ampliar fotografía: ${photo.alt}`} aria-haspopup="dialog">
+                <img src={photoUrl(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
                 <span class="expand-mark" aria-hidden="true">⌕</span>
               </button>
               <figcaption>{photo.caption}</figcaption>
@@ -212,11 +216,11 @@ const logoUrl = `${base}${program.logo}`;
   .schedule-list li:last-child { border-bottom: 0; }
   .schedule-list time { color: var(--blue); font-size: .73rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .gallery-section { background: white; }
-  .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .photo-card { overflow: hidden; margin: 0; }
   .photo-card:nth-child(even) { border-top-color: var(--red); }
-  .photo-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #102d5b; cursor: zoom-in; }
-  .photo-trigger img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .35s; }
+  .photo-trigger { position: relative; display: grid; width: 100%; height: 320px; place-items: center; padding: 0; border: 0; background: #f1f5fa; cursor: zoom-in; }
+  .photo-trigger img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .35s; }
   .photo-trigger:hover img, .photo-trigger:focus-visible img { transform: scale(1.025); }
   .photo-trigger:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
   .expand-mark { position: absolute; right: 12px; bottom: 12px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #ffffff7a; border-radius: 50%; background: #102d5bd9; color: white; font-size: 1.3rem; }
@@ -246,6 +250,7 @@ const logoUrl = `${base}${program.logo}`;
     .schedule-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .schedule-card:last-child { grid-column: 1 / -1; }
     .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   }
   @media (max-width: 680px) {
     .mini-hero { padding-top: 20px; }
